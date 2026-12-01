@@ -448,3 +448,134 @@
     grid-template-columns: 1fr;
   }
 }
+
+.fast-countdown {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  margin: 1.5rem auto;
+  border: 6px solid var(--color-gold);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--color-gold);
+  font-size: 5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.fast-countdown-low {
+  border-color: #ff8290;
+  color: #ff8290;
+}
+
+.fast-private-question {
+  padding: 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  text-transform: none;
+}
+
+.fast-review-card,
+.fast-result-row {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.fast-review-card h4 {
+  color: var(--color-gold);
+}
+
+.fast-player-entry {
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.facilitator-card .fast-correct-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.fast-correct-label input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  accent-color: #d5ff70;
+}
+
+.fast-result-row h3 {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  text-transform: none;
+}
+
+.fast-result-players {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.fast-result-answer {
+  display: grid;
+  align-content: center;
+  gap: 0.6rem;
+  min-height: 110px;
+  padding: 1rem;
+  border: 1px solid #6098ea;
+  border-radius: 12px;
+  background: #12377c;
+  overflow-wrap: anywhere;
+}
+
+.fast-result-answer small {
+  color: var(--color-muted);
+}
+
+.fast-result-answer strong {
+  font-size: 1.25rem;
+}
+
+.fast-result-answer > span {
+  color: var(--color-gold);
+  font-weight: 800;
+}
+
+@media (max-width: 480px) {
+  .fast-result-players {
+    grid-template-columns: 1fr;
+  }
+}
+
+.fast-passed-questions {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 212, 90, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 212, 90, 0.06);
+}
+
+.fast-passed-questions h4 {
+  margin-bottom: 0.75rem;
+  color: var(--color-gold);
+  font-size: 1.25rem;
+}
+
+.fast-question-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.facilitator-card .fast-question-buttons button {
+  width: auto;
+  margin-top: 0;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8rem;
+}

@@ -120,7 +120,7 @@ export default function GamePresentation() {
         <span className="pairing-eyebrow">Adventist Youth Activity Hub</span>
         <h1>Bible Feud</h1>
 
-        {error ? ( 
+        {error ? (
           <>
             <p role="alert">{error}</p>
             <button onClick={createNewSession}>
@@ -148,72 +148,75 @@ export default function GamePresentation() {
             </button>
           </>
         ) : status?.board ? (
-          <AudienceBoard board={status.board} /> 
+          <AudienceBoard
+            board={status.board}
+            serverNow={status.serverNow}
+          />
         ) : status?.status === "ready" ? (
-            <>
-              <div className="pairing-emoji" aria-hidden="true">
-                🏆
-              </div>
+          <>
+            <div className="pairing-emoji" aria-hidden="true">
+              🏆
+            </div>
 
-              <h2>Game ready!</h2>
+            <h2>Game ready!</h2>
 
-              <p>{status.template_title}</p>
+            <p>{status.template_title}</p>
 
-              <p className="text-muted">
-                Gather your teams. Your facilitator will begin shortly.
-              </p>
+            <p className="text-muted">
+              Gather your teams. Your facilitator will begin shortly.
+            </p>
 
-              <span className="pairing-badge">Game pack loaded</span>
-            </>
-          ) : status?.status === "setup" ? (
-            <>
-              <div className="pairing-emoji" aria-hidden="true">
-                🎉
-              </div>
-              <h2>Setting up the game…</h2>
-              <p className="text-muted">
-                Your facilitator is preparing the game.
-                Gather your team!
-              </p>
-              <span className="pairing-badge">
-                Facilitator connected
-              </span>
-            </>
-          ) : pairing && status ? (
-            <>
-              <h2>Who’s hosting?</h2>
-              <p className="text-muted">
-                Scan this code with your phone and log in as facilitator.
-              </p>
+            <span className="pairing-badge">Game pack loaded</span>
+          </>
+        ) : status?.status === "setup" ? (
+          <>
+            <div className="pairing-emoji" aria-hidden="true">
+              🎉
+            </div>
+            <h2>Setting up the game…</h2>
+            <p className="text-muted">
+              Your facilitator is preparing the game.
+              Gather your team!
+            </p>
+            <span className="pairing-badge">
+              Facilitator connected
+            </span>
+          </>
+        ) : pairing && status ? (
+          <>
+            <h2>Who’s hosting?</h2>
+            <p className="text-muted">
+              Scan this code with your phone and log in as facilitator.
+            </p>
 
-              <div className="pairing-qr">
-                <QRCodeSVG
-                  value={controllerUrl}
-                  size={240}
-                  title="Open facilitator login"
-                />
-              </div>
+            <div className="pairing-qr">
+              <QRCodeSVG
+                value={controllerUrl}
+                size={240}
+                title="Open facilitator login"
+              />
+            </div>
 
-              <span className="pairing-badge">
-                Waiting for facilitator
-              </span>
+            <span className="pairing-badge">
+              Waiting for facilitator
+            </span>
 
-              <p className="pairing-note">
-                QR valid for 10 minutes.
-              </p>
+            <p className="pairing-note">
+              QR valid for 10 minutes.
+            </p>
 
-              <details className="pairing-test-link">
-                <summary>Testing on this computer?</summary>
-                <a
-                  href={controllerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open facilitator login in a new tab
-                </a>
-              </details>
-            </>
-          ) : (
+            <details className="pairing-test-link">
+              <summary>Testing on this computer?</summary>
+              <a
+                href={controllerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open facilitator login in a new tab
+              </a>
+            </details>
+          </>
+        ) : (
           <p>Preparing your game session…</p>
         )}
       </section>

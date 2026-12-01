@@ -9,6 +9,7 @@ import {
     applyGameAction,
     audienceBoard,
 } from "../services/regularGame.js";
+import { settleFastClock } from "../services/fastGame.js";
 
 const router = express.Router();
 
@@ -160,6 +161,7 @@ router.get("/:id/display", async (req, res, next) => {
             template_title: session.template_snapshot?.title ?? null,
             pairing_expired: session.pairing_expired,
             session_expired: session.session_expired,
+            serverNow: Date.now(),
 
             board:
                 session.status === "ready" && !session.session_expired
@@ -722,10 +724,13 @@ router.get("/:id/play", async (req, res, next) => {
             [req.gameSession.id]
         );
 
+        const serverNow = Date.now();
+
         res.json({
-            state: req.gameSession.game_state,
+            state: settleFastClock(req.gameSession.game_state, serverNow),
             version: req.gameSession.game_version,
             canUndo: history.rows[0].can_undo,
+            serverNow,
         });
     } catch (error) {
         next(error);
@@ -859,11 +864,13 @@ router.post("/:id/actions", async (req, res, next) => {
         );
 
         await client.query("COMMIT");
+        const serverNow = Date.now();
 
         res.json({
-            state: nextState,
+            state: settleFastClock(nextState, serverNow),
             version: updated.rows[0].game_version,
             canUndo: history.rows[0].can_undo,
+            serverNow,
         });
     } catch (error) {
         if (client) await client.query("ROLLBACK");

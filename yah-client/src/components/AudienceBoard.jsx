@@ -1,4 +1,15 @@
-export default function AudienceBoard({ board }) {
+import FastAudienceBoard from "./FastAudienceBoard";
+
+export default function AudienceBoard({ board, serverNow }) {
+  if (board.phase === "fast") {
+    return (
+      <FastAudienceBoard
+        board={board}
+        serverNow={serverNow}
+      />
+    );
+  }
+
   return (
     <section className="audience-board">
       <div className="game-scoreboard">

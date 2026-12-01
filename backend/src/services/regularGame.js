@@ -1,3 +1,10 @@
+import {
+  applyFastAction,
+  fastAudienceBoard,
+  settleFastClock,
+} from "./fastGame.js";
+
+
 function reject(message) {
   const error = new Error(message);
   error.status = 409;
@@ -77,7 +84,15 @@ export function applyGameAction(template, current, action) {
 
   if (!current) reject("Set up the teams first.");
 
-  const state = structuredClone(current);
+  const state = settleFastClock(current);
+
+  if (action.type.startsWith("FAST_")) {
+    return applyFastAction(template, state, action);
+  }
+
+  if (state.phase === "fast") {
+    reject("Use the Fast Answer controls.");
+  }
 
   if (action.type === "NEXT_ROUND") {
     if (state.phase !== "round_complete") {
@@ -205,8 +220,11 @@ export function applyGameAction(template, current, action) {
 // Build an audience-safe response.
 // Never return the template or unrevealed answer text/points here.
 export function audienceBoard(template, state) {
-  if (!template || !state) return null;
+  state = settleFastClock(state);
 
+  if (state.phase === "fast") {
+    return fastAudienceBoard(template, state);
+  }
   if (state.phase === "fast_ready") {
     return {
       phase: state.phase,
