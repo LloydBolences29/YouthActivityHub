@@ -1,10 +1,26 @@
 export async function gameRequest(path, options = {}) {
-  const response = await fetch(`/api/game-sessions${path}`, {
+  // Remove trailing slashes so Vercel routes API requests correctly.
+  const url = `/api/game-sessions${path}`.replace(/\/+$/, "");
+
+  const response = await fetch(url, {
     credentials: "include",
     ...options,
   });
 
-  const data = await response.json();
+  const text = await response.text();
+
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch {
+    const error = new Error(
+      `API returned an invalid or empty response (HTTP ${response.status}).`
+    );
+
+    error.status = response.status;
+    throw error;
+  }
 
   if (!response.ok) {
     const error = new Error(data.message || "Request failed");
