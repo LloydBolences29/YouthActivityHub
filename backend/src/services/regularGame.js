@@ -220,17 +220,23 @@ export function applyGameAction(template, current, action) {
 // Build an audience-safe response.
 // Never return the template or unrevealed answer text/points here.
 export function audienceBoard(template, state) {
+  // No board exists until a template and game state are available.
+  if (!template || !state) return null;
+
   state = settleFastClock(state);
 
   if (state.phase === "fast") {
     return fastAudienceBoard(template, state);
   }
+
   if (state.phase === "fast_ready") {
     return {
       phase: state.phase,
       teams: state.teams,
     };
   }
+
+  // Keep your existing regular-round board code below.
 
   const rounds = regularRounds(template);
   const question = rounds[state.roundIndex].questions[0];
