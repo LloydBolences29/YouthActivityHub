@@ -10,6 +10,13 @@ import adminRoutes from "./routes/admin.js";
 import gameSessionRoutes from "./routes/gameSessions.js";
 
 const app = express();
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api/")) {
+    res.set("Cache-Control", "no-store");
+  }
+
+  next();
+});
 const PORT = Number(process.env.PORT || 3000);
 const PgSession = connectPgSimple(session);
 
@@ -82,11 +89,22 @@ async function startServer() {
   try {
     await connectDB();
 
-    app.listen(PORT, () => {
-      console.log(`Backend running at http://localhost:${PORT}`);
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`Backend listening on port ${PORT}`);
     });
   } catch (error) {
-    console.error("Backend startup failed:", error.message);
+    console.error("Backend startup failed:", {
+      name: error.name,
+      message: error.message,
+      code: error.code,
+      cause: error.cause?.message,
+      details: error.errors?.map((item) => ({
+        message: item.message,
+        code: item.code,
+        address: item.address,
+        port: item.port,
+      })),
+    });
     process.exit(1);
   }
 }
